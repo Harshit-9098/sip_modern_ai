@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harshit Gupta | IoT & Machine Learning Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #070b14;
+      --bg-secondary: #0d1424;
+      --bg-card: rgba(17, 25, 45, 0.72);
+      --bg-card-hover: rgba(24, 35, 62, 0.9);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-accent: rgba(6, 182, 212, 0.45);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-cyan: #06b6d4;
+      --accent-indigo: #6366f1;
+      --accent-emerald: #10b981;
+      --gradient-main: linear-gradient(135deg, #06b6d4 0%, #6366f1 100%);
+      --gradient-glow: radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.16), transparent 65%);
+      --shadow-card: 0 18px 40px -15px rgba(0, 0, 0, 0.65);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(6, 182, 212, 0.08) 0%, transparent 38%),
+        radial-gradient(circle at 88% 75%, rgba(99, 102, 241, 0.09) 0%, transparent 40%),
+        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ================= NAVBAR ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(7, 11, 20, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--gradient-main);
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(6, 182, 212, 0.35);
+    }
+
+    .brand span.dot {
+      color: var(--accent-cyan);
+    }
+
+    /* Pure CSS Mobile Toggle */
+    #nav-toggle {
+      display: none;
+    }
+
+    .nav-toggle-label {
+      display: none;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 5px;
+      padding: 6px;
+    }
+
+    .nav-toggle-label span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: var(--gradient-main);
+      border-radius: 2px;
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      color: var(--accent-cyan) !important;
+      font-weight: 600 !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-cyan);
+      color: #041019 !important;
+    }
+
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      padding: 5.5rem 0 4.5rem;
+      position: relative;
+      background-image: var(--gradient-glow);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1.4rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.35rem, 4.8vw, 3.65rem);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+
+    .gradient-text {
+      background: var(--gradient-main);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.12rem;
+      color: var(--text-secondary);
+      max-width: 590px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.65rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--gradient-main);
+      color: #ffffff;
+      box-shadow: 0 10px 25px -8px rgba(6, 182, 212, 0.55);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -6px rgba(99, 102, 241, 0.65);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-cyan);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.75rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .meta-item span {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .meta-item strong {
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Terminal / Profile Card in Hero */
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(12px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--gradient-main);
+    }
+
+    .terminal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .window-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .window-dots span:nth-child(1) { background: #ef4444; }
+    .window-dots span:nth-child(2) { background: #f59e0b; }
+    .window-dots span:nth-child(3) { background: #10b981; }
+
+    .terminal-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .code-block {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      line-height: 1.75;
+      color: #cbd5e1;
+    }
+
+    .code-key { color: #38bdf8; }
+    .code-str { color: #34d399; }
+    .code-num { color: #f472b6; }
+    .code-comment { color: #64748b; font-style: italic; }
+
+    /* ================= SECTIONS COMMON ================= */
+    section {
+      padding: 4.75rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 3rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-cyan);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      max-width: 620px;
+      margin-top: 0.5rem;
+    }
+
+    /* ================= ABOUT & EDUCATION ================= */
+    .about-edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      transition: var(--transition);
+      box-shadow: var(--shadow-card);
+    }
+
+    .card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-4px);
+    }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      display: grid;
+      place-items: center;
+      color: var(--accent-cyan);
+      margin-bottom: 1.25rem;
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      margin-bottom: 1rem;
+    }
+
+    .edu-timeline {
+      position: relative;
+      padding-left: 1.4rem;
+      border-left: 2px solid rgba(6, 182, 212, 0.35);
+      margin-top: 1.2rem;
+    }
+
+    .edu-item {
+      position: relative;
+      padding-bottom: 1.25rem;
+    }
+
+    .edu-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .edu-item::before {
+      content: '';
+      position: absolute;
+      left: -1.82rem;
+      top: 0.35rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 12px var(--accent-cyan);
+    }
+
+    .edu-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      background: rgba(99, 102, 241, 0.15);
+      color: #a5b4fc;
+      margin-bottom: 0.45rem;
+    }
+
+    .edu-degree {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .edu-college {
+      font-size: 0.95rem;
+      color: var(--accent-cyan);
+      font-weight: 500;
+      margin: 0.2rem 0 0.45rem;
+    }
+
+    /* ================= TECHNICAL SKILLS ================= */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-category h3 {
+      font-size: 1.1rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .skill-bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .skill-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .skill-info span:last-child {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent-cyan);
+      font-size: 0.82rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(148, 163, 184, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--gradient-main);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.35rem;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    /* ================= PROJECTS ================= */
+    .featured-project {
+      background: linear-gradient(145deg, rgba(17, 25, 45, 0.9), rgba(13, 20, 36, 0.95));
+      border: 1px solid rgba(6, 182, 212, 0.32);
+      border-radius: var(--radius-lg);
+      padding: 2.35rem;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .project-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.14);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+    }
+
+    .featured-project h3 {
+      font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+      margin-bottom: 0.9rem;
+    }
+
+    .featured-project p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-architecture {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1.65rem 0;
+    }
+
+    .arch-step {
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+    }
+
+    .arch-step span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent-cyan);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .arch-step h4 {
+      font-size: 0.96rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .arch-step p {
+      font-size: 0.84rem;
+      margin-bottom: 0;
+      color: var(--text-muted);
+    }
+
+    .tech-stack-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.25rem;
+    }
+
+    .tech-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.32);
+      color: #c7d2fe;
+    }
+
+    /* ================= ACHIEVEMENTS ================= */
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .achievement-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem;
+      transition: var(--transition);
+    }
+
+    .achievement-card:hover {
+      border-color: var(--accent-indigo);
+      transform: translateY(-4px);
+    }
+
+    .ach-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin-bottom: 0.65rem;
+      display: block;
+    }
+
+    .achievement-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .achievement-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* ================= CONTACT ================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 2rem;
+    }
+
+    .contact-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.1rem 1.25rem;
+      border-radius: var(--radius-md);
+      background: rgba(7, 11, 20, 0.6);
+      border: 1px solid var(--border-subtle);
+      transition: var(--transition);
+    }
+
+    .contact-item:hover {
+      border-color: var(--accent-cyan);
+      background: rgba(6, 182, 212, 0.06);
+    }
+
+    .contact-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(6, 182, 212, 0.14);
+      color: var(--accent-cyan);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .contact-item span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .contact-item strong {
+      font-size: 0.96rem;
+      color: var(--text-primary);
+      word-break: break-all;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      background: rgba(7, 11, 20, 0.75);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.94rem;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15);
+    }
+
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 2.25rem 0;
+      margin-top: 2rem;
+      background: rgba(7, 11, 20, 0.9);
+    }
+
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 920px) {
+      .hero-grid,
+      .about-edu-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-architecture {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-toggle-label {
+        display: flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: rgba(7, 11, 20, 0.97);
+        border-bottom: 1px solid var(--border-subtle);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.5rem;
+        gap: 1.15rem;
+        display: none;
+      }
+
+      #nav-toggle:checked ~ .nav-links {
+        display: flex;
+      }
+
+      .hero {
+        padding: 3.75rem 0 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER / NAVBAR ================= -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#home" class="brand">
+        <div class="brand-badge">HG</div>
+        <span>Harshit<span class="dot">.</span>Gupta</span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" aria-label="Toggle navigation" />
+      <label for="nav-toggle" class="nav-toggle-label">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <ul class="nav-links">
+        <li><a href="#about">About &amp; Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact" class="nav-cta">Contact Me</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            2nd Year B.Tech &bull; Internet of Things (IoT)
+          </div>
+          <h1>
+            Hi, I'm <span class="gradient-text">Harshit Gupta</span>.<br />
+            Building Smart IoT &amp; ML Solutions.
+          </h1>
+          <p class="hero-subtitle">
+            Undergraduate engineering student at <strong>Madhav Institute of Technology and Science, Gwalior (M.P.)</strong>, passionate about connecting embedded hardware with Artificial Intelligence, Machine Learning, and clean web interfaces.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Explore Featured Project</a>
+            <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="meta-item">
+              <span>Institute</span>
+              <strong>MITS Gwalior, M.P.</strong>
+            </div>
+            <div class="meta-item">
+              <span>Specialization</span>
+              <strong>Internet of Things (2nd Year)</strong>
+            </div>
+            <div class="meta-item">
+              <span>Focus Areas</span>
+              <strong>AI/ML &bull; Python &bull; Embedded C++</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card" aria-label="Developer Profile Summary">
+          <div class="terminal-header">
+            <div class="window-dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span class="terminal-title">harshit_profile.py</span>
+          </div>
+          <pre class="code-block"><span class="code-comment"># Student Engineer Profile</span>
+<span class="code-key">student</span> = {
+    <span class="code-str">"name"</span>: <span class="code-str">"Harshit Gupta"</span>,
+    <span class="code-str">"branch"</span>: <span class="code-str">"Internet of Things"</span>,
+    <span class="code-str">"year"</span>: <span class="code-num">2</span>,
+    <span class="code-str">"college"</span>: <span class="code-str">"MITS Gwalior, M.P."</span>,
+    <span class="code-str">"skills"</span>: [
+        <span class="code-str">"Python"</span>, <span class="code-str">"C"</span>, <span class="code-str">"C++"</span>,
+        <span class="code-str">"HTML"</span>, <span class="code-str">"CSS"</span>, <span class="code-str">"AI &amp; ML"</span>
+    ],
+    <span class="code-str">"flagship_project"</span>: <span class="code-str">"Air Pollution Detection &amp; Prediction using ML"</span>
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT & EDUCATION ================= -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">01 // Background</span>
+          <h2 class="section-title">About Me &amp; Education</h2>
+          <p class="section-desc">
+            Combining core programming fundamentals with smart sensor networks and predictive machine learning models.
+          </p>
+        </div>
+
+        <div class="about-edu-grid">
+          <!-- About Card -->
+          <div class="card">
+            <div class="card-icon">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </div>
+            <h3>About Me</h3>
+            <p>
+              I am <strong>Harshit Gupta</strong>, a dedicated 2nd-year B.Tech student specializing in the <strong>Internet of Things (IoT)</strong> at Madhav Institute of Technology and Science, Gwalior. My academic journey centers on bridging physical environments with intelligent software systems.
+            </p>
+            <p>
+              With strong foundations in <strong>Python, C, C++, HTML, CSS, and AI/ML</strong>, I enjoy designing practical engineering prototypes—from real-time environmental monitoring systems to predictive analytics pipelines that solve everyday challenges.
+            </p>
+          </div>
+
+          <!-- Education Card -->
+          <div class="card">
+            <div class="card-icon">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </div>
+            <h3>Education</h3>
+            <div class="edu-timeline">
+              <div class="edu-item">
+                <span class="edu-badge">2024 – 2028 &bull; Current (2nd Year)</span>
+                <div class="edu-degree">Bachelor of Technology (B.Tech) – Internet of Things</div>
+                <div class="edu-college">Madhav Institute of Technology and Science (MITS), Gwalior, M.P.</div>
+                <p>
+                  Studying Embedded Systems, Sensors &amp; Actuators, Data Structures, Python Programming, Computer Networks, and Artificial Intelligence &amp; Machine Learning.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TECHNICAL SKILLS ================= -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">02 // Capabilities</span>
+          <h2 class="section-title">Technical Skills</h2>
+          <p class="section-desc">
+            Core languages, machine learning tools, and frontend technologies I use to build end-to-end projects.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Programming Languages -->
+          <div class="card skill-category">
+            <h3>Programming Languages</h3>
+            <div class="skill-bar-list">
+              <div>
+                <div class="skill-info">
+                  <span>Python</span>
+                  <span>90%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: 90%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="skill-info">
+                  <span>C++</span>
+                  <span>85%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: 85%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="skill-info">
+                  <span>C Programming</span>
+                  <span>85%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: 85%;"></div>
+                </div>
+              </div>
+            </div>
+            <div class="skill-tags">
+              <span class="tag">Problem Solving</span>
+              <span class="tag">OOPs</span>
+              <span class="tag">Data Structures</span>
+            </div>
+          </div>
+
+          <!-- AI, Machine Learning & IoT -->
+          <div class="card skill-category">
+            <h3>AI, Machine Learning &amp; IoT</h3>
+            <div class="skill-bar-list">
+              <div>
+                <div class="skill-info">
+                  <span>Artificial Intelligence &amp; ML</span>
+                  <span>84%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: 84%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="skill-info">
+                  <span>Data Preprocessing &amp; Prediction</span>
+                  <span>82%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: 82%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="skill-info">
+                  <span>IoT Sensor Integration</span>
+                  <span>86%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: 86%;"></div>
+                </div>
+              </div>
+            </div>
+            <div class="skill-tags">
+              <span class="tag">Regression Models</span>
+              <span class="tag">AQI Forecasting</span>
+              <span class="tag">Smart Sensors</span>
+            </div>
+          </div>
+
+          <!-- Web Development -->
+          <div class="card skill-category">
+            <h3>Web &amp; Frontend Design</h3>
+            <div class="skill-bar-list">
+              <div>
+                <div class="skill-info">
+                  <span>HTML5</span>
+                  <span>92%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: 92%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="skill-info">
+                  <span>CSS3 &amp; Responsive Layouts</span>
+                  <span>88%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: 88%;"></div>
+                </div>
+              </div>
+            </div>
+            <div class="skill-tags">
+              <span class="tag">Semantic HTML</span>
+              <span class="tag">Flexbox &amp; Grid</span>
+              <span class="tag">UI Dashboards</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">03 // Featured Work</span>
+          <h2 class="section-title">Projects</h2>
+          <p class="section-desc">
+            Practical engineering work combining IoT environmental sensing with Machine Learning prediction.
+          </p>
+        </div>
+
+        <article class="featured-project">
+          <div class="project-top">
+            <span class="project-label">&#9679; Flagship IoT + ML Project</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--text-muted);">
+              MITS Gwalior &bull; Academic Project
+            </span>
+          </div>
+
+          <h3>Air Pollution Detection and Prediction using Machine Learning</h3>
+          <p>
+            An intelligent environmental monitoring and forecasting system designed to detect real-time air quality parameters and predict upcoming Air Quality Index (AQI) trends using Machine Learning algorithms. The system helps identify hazardous pollution spikes early so preventive measures can be taken effectively.
+          </p>
+
+          <div class="project-architecture">
+            <div class="arch-step">
+              <span>STEP 01 // SENSING</span>
+              <h4>Air Quality Data Acquisition</h4>
+              <p>Captures concentration levels of key air pollutants and environmental parameters for continuous tracking.</p>
+            </div>
+            <div class="arch-step">
+              <span>STEP 02 // ML MODELING</span>
+              <h4>Data Cleaning &amp; Training</h4>
+              <p>Processes historical and live sensor readings in Python to train supervised Machine Learning regression models.</p>
+            </div>
+            <div class="arch-step">
+              <span>STEP 03 // PREDICTION</span>
+              <h4>AQI Forecasting &amp; Insights</h4>
+              <p>Predicts future pollution levels and categorizes air quality health impact for actionable monitoring.</p>
+            </div>
+          </div>
+
+          <div class="tech-stack-row">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">Machine Learning</span>
+            <span class="tech-pill">IoT Sensors</span>
+            <span class="tech-pill">Data Analysis</span>
+            <span class="tech-pill">HTML &amp; CSS</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= ACHIEVEMENTS ================= -->
+    <section id="achievements">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">04 // Milestones</span>
+          <h2 class="section-title">Achievements &amp; Highlights</h2>
+          <p class="section-desc">
+            Key technical milestones, academic initiatives, and hands-on engineering accomplishments.
+          </p>
+        </div>
+
+        <div class="achievements-grid">
+          <div class="achievement-card">
+            <span class="ach-number">01 // INNOVATION</span>
+            <h3>End-to-End ML &amp; IoT Prototype</h3>
+            <p>
+              Successfully designed and demonstrated an Air Pollution Detection &amp; Prediction model integrating environmental sensing with Python-based ML forecasting.
+            </p>
+          </div>
+
+          <div class="achievement-card">
+            <span class="ach-number">02 // HACKATHONS</span>
+            <h3>National Hackathon Ideation</h3>
+            <p>
+              Actively participated in college-level technical ideation and Smart India Hackathon (SIH) problem-solving tracks focused on real-world automation.
+            </p>
+          </div>
+
+          <div class="achievement-card">
+            <span class="ach-number">03 // PROGRAMMING</span>
+            <h3>Multi-Language Coding Proficiency</h3>
+            <p>
+              Solved algorithmic and structured programming challenges across C, C++, and Python during 1st and 2nd-year engineering coursework at MITS Gwalior.
+            </p>
+          </div>
+
+          <div class="achievement-card">
+            <span class="ach-number">04 // TECHNICAL WORKSHOPS</span>
+            <h3>IoT &amp; Embedded Systems Labs</h3>
+            <p>
+              Completed hands-on microcontroller interfacing, sensor calibration, and web dashboard design workshops within the IoT department.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">05 // Connect</span>
+          <h2 class="section-title">Contact Information</h2>
+          <p class="section-desc">
+            Open to internships, collaborative IoT/ML projects, hackathons, and technical discussions.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="card">
+            <h3>Let's Collaborate</h3>
+            <p>
+              Feel free to reach out directly via phone or email for project collaborations, academic opportunities, or tech discussions.
+            </p>
+
+            <div class="contact-methods">
+              <a href="tel:+919098137093" class="contact-item">
+                <div class="contact-icon">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <span>Phone Number</span>
+                  <strong>+91 9098137093</strong>
+                </div>
+              </a>
+
+              <a href="mailto:prateekgupta2581@gmail.com" class="contact-item">
+                <div class="contact-icon">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <span>Email Address</span>
+                  <strong>prateekgupta2581@gmail.com</strong>
+                </div>
+              </a>
+
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div>
+                  <span>Location &amp; Campus</span>
+                  <strong>MITS Gwalior, Madhya Pradesh, India</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Send a Quick Message</h3>
+            <form class="contact-form" action="mailto:prateekgupta2581@gmail.com" method="post" enctype="text/plain">
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" class="form-control" placeholder="Enter your name" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Your Email</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email" required />
+              </div>
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" class="form-control" placeholder="Write your message for Harshit..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message via Email</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="container footer-content">
+      <div>&copy; 2026 <strong>Harshit Gupta</strong>. All rights reserved.</div>
+      <div>B.Tech Internet of Things &bull; MITS Gwalior, M.P.</div>
+    </div>
+  </footer>
+
+</body>
+</html>
